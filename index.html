@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SneakerCart</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a href="#home" class="logo">👟 Sneaker <span>Store</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#shop">Shop</a>
+            <a href="#cart">Cart</a>
+        </nav>
+
+        <a href="#cart" class="cart-link">
+            🛒 <span id="cart-count">0</span>
+        </a>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="tagline">NEW COLLECTION</p>
+                <h1>Premium Sneakers</h1>
+                <p>Step Up Your Style</p>
+                <a href="#shop" class="hero-button">Shop Now →</a>
+            </div>
+            <img
+            src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1000"
+            alt="Featured sneaker"
+            >
+        </section>
+
+        <!-- SNEAKER COLLECTION -->
+        <section class="shop-section" id="shop">
+            <div class="section-heading">
+                <div>
+                    <p class="tagline">ITEMS CURATED FOR YOU</p>
+                <H2>Our Sneakers</H2>
+                </div>
+                <span class="product-total" id="product-total"></span>
+            </div>
+
+                <div class="search-area">
+                    <input type="search"
+                           id="search-input"
+                           placeholder="Search sneakers..."
+                           >
+                           <button id="search-button">Search</button>
+                </div>
+
+                <div class="filters" id="filters">
+                    <button class="filter active" data-brand="All">All</button>
+                    <button class="filter" data-brand="Nike">Nike</button>
+                    <button class="filter" data-brand="Adidas">Adidas</button>
+                    <button class="filter" data-brand="Jordan">Jordan</button>
+                    <button class="filter" data-brand="Puma">Puma</button>
+                </div>
+
+            <div class="product-grid" id="product-grid"></div>
+        </section>
+
+        <section class="cart-section" id="cart">
+            <div class="section-heading">
+                <div>
+                    <p class="tagline">YOUR SELECTION</p>
+                    <H2>Shopping Cart</H2>
+                </div>
+            </div>
+
+            <div id="cart-items" class="cart-items"></div>
+
+            <div class="cart-summary">
+                <h3>Cart Summary</h3>
+                <div class="summary-line">
+                    <span>Items</span>
+                    <span id="summary-items">0</span>
+                </div>
+                <div class="summary-line total-line">
+                    <span>Total</span>
+                    <span id="cart-total">GH₵ 0</span>
+                </div>
+                <button id="checkout-buttnon" class="checkout-button">
+                    Continue to Checkout →
+                </button>
+                <p class="checkout-note">
+                    Demo checkout only. No real payment is processed.
+                </p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        &copy;By Emmanuel Adi | 2026 Allright reserved.
+    </footer>
+</body>
+</html>
