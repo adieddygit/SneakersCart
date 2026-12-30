@@ -124,30 +124,33 @@ function displayProducts() {
     `,
 		)
 		.join("");
+}
 
-	function addToCart(productId) {
-		const product = products.find((item) => item.id === productId);
-		const size = document.getElementById("size-${productId}").value;
+displayProducts();
 
-		const existingItem = cart.find(
-			(item) => item.id === productId && item.size === size,
-		);
-		if (existingItem) {
-			existingItem.quantity++;
-		} else {
-			cart.push({
-				id: product.id,
-				name: product.name,
-				brand: product.brand,
-				price: product.price,
-				image: product.image,
-				size: size,
-				quantity: 1,
-			});
-		}
+function addToCart(productId) {
+	const product = products.find((item) => item.id === productId);
+	const size = document.getElementById(`size-${productId}`).value;
 
-		saveCart();
+	const existingItem = cart.find(
+		(item) => item.id === productId && item.size === size,
+	);
+	if (existingItem) {
+		existingItem.quantity++;
+	} else {
+		cart.push({
+			id: product.id,
+			name: product.name,
+			brand: product.brand,
+			price: product.price,
+			image: product.image,
+			size: size,
+			quantity: 1,
+		});
 	}
+
+	saveCart();
+	displayCart();
 }
 
 function changeQuantity(productId, size, amount) {
@@ -169,6 +172,9 @@ function changeQuantity(productId, size, amount) {
 
 function removeItem(productId, size) {
 	cart = cart.filter((item) => !(item.id === productId && item.size === size));
+
+	saveCart();
+	displayCart();
 }
 
 function displayCart() {
@@ -193,10 +199,10 @@ function displayCart() {
 			.map(
 				(item) => `
 			<div class="cart-item">
-			<img src="${item.image}" alt="${item.name}"
+			<img src="${item.image}" alt="${item.name}">
 			<div class="cart-item-details">
 				<h4>${item.name}</h4>
-				<p>${formatPrice(item.orice)}</p>
+				<p>${formatPrice(item.price)}</p>
 				<small>Size: ${item.size}</small>
 
 				<div class="quantity-controls">
@@ -233,9 +239,9 @@ document.getElementById("filters").addEventListener("click", (event) => {
 document
 	.getElementById("search-button")
 	.addEventListener("click", displayProducts);
-document
-	.getElementById("search-input")
-	.addEventListener("input", displayProducts);
+// document
+// 	.getElementById("search-input")
+// 	.addEventListener("input", displayProducts);
 document.getElementById("checkout-button").addEventListener("click", () => {
 	if (cart.length === 0) {
 		alert("Your cart is empty!");
@@ -244,6 +250,3 @@ document.getElementById("checkout-button").addEventListener("click", () => {
 
 	alert("This is a demo checkout. " + "No payment has been made.");
 });
-
-displayProducts();
-displayCart();
