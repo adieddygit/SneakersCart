@@ -100,7 +100,7 @@ function displayProducts() {
 	productGrid.innerHTML = filteredProducts
 		.map(
 			(product) => `
-		<<article class="product-card">
+		<article class="product-card">
 		<img src="${product.image}" alt="${product.name}">
 		<div class="product-info">
 		<h3>${product.name}</h3>
